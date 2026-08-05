@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO & Meta -->
+    <title>AtlaStudio | Premium Unity Development, VR/AR &amp; Serious Games Studio</title>
+    <meta name="description" content="AtlaStudio is an award-winning Unity Development Company specializing in VR Development, AR Development, Gamification, Serious Games, Multiplayer and Enterprise Interactive Experiences.">
+    <meta name="keywords" content="Unity Development Company, Unity Game Development, Unity Developers, Game Development Company, Mobile Game Development, PC Game Development, Unity Multiplayer Development, Gamification Company, Serious Game Development, VR Development Company, AR Development Company, Mixed Reality Development, Unity Experts, Unity Studio, Unity Consulting, Interactive Experiences, Educational Games, Training Simulation">
+    <meta name="author" content="AtlaStudio">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://atlastudio.com/">
+    
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://atlastudio.com/">
+    <meta property="og:title" content="AtlaStudio | Premium Unity Development, VR/AR &amp; Serious Games Studio">
+    <meta property="og:description" content="Award-winning Unity Development company delivering enterprise VR, AR, Gamification and Serious Game solutions worldwide.">
+    <meta property="og:image" content="https://atlastudio.com/og-image.jpg">
+    <meta property="og:site_name" content="AtlaStudio">
+    
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://atlastudio.com/">
+    <meta name="twitter:title" content="AtlaStudio | Premium Unity Development, VR/AR &amp; Serious Games Studio">
+    <meta name="twitter:description" content="Award-winning Unity Development company delivering enterprise VR, AR, Gamification and Serious Game solutions worldwide.">
+    <meta name="twitter:image" content="https://atlastudio.com/og-image.jpg">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="favicon.png">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'ui-sans-serif', 'system-ui'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#0B1121',
+                            surface: '#0F172A',
+                            panel: '#1E293B',
+                            cyan: '#00D4FF',
+                            purple: '#7C3AED',
+                            amber: '#F59E0B',
+ }
+                    },
+                    animation: {
+                        'blob': 'blob 10s infinite',
+                        'spin-slow': 'spin 20s linear infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' }
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        body {
+            background-color: #0B1121;
+            color: #f8fafc;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        
+        /* Noise texture overlay */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            opacity: 0.025;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+            pointer-events: none;
+        }
+        
+        /* Glass utility */
+        .glass {
+            background: rgba(30, 41, 59, 0.45);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+ }
+        .glass-strong {
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .glass-card {
+            background: linear-gradient(145deg, rgba(30,41,59,0.4) 0%, rgba(15,23,42,0.6) 100%);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Cursor glow */
+        .cursor-glow {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(0,212,255,0.10) 0%, rgba(124,58,237,0.05) 40%, transparent 70%);
+            position: fixed;
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            z-index: 0;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        
+        /* Text gradients */
+        .text-gradient-cyan {
+            background: linear-gradient(135deg, #00D4FF 0%, #7C3AED 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .text-gradient-amber {
+            background: linear-gradient(135deg, #F59E0B 0%, #ef4444 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* Magnetic button */
+        .magnetic {
+            transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        /* Underline hover effect */
+        .hover-underline {
+            position: relative;
+        }
+        .hover-underline::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #00D4FF, #7C3AED);
+            transition: width 0.3s ease;
+        }
+        .hover-underline:hover::after {
+            width: 100%;
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B1121;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+        
+        /* Hero abstract 3D composition */
+        .hero-orb {
+            background: radial-gradient(circle at 30% 30%, rgba(0,212,255,0.4), rgba(124,58,237,0.2) 60%, transparent 70%);
+            box-shadow: 0 0 80px rgba(0,212,255,0.2), inset 0 0 40px rgba(0,212,255,0.1);
+        }
+        .hero-ring {
+            border: 1px solid rgba(0,212,255,0.15);
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        
+        /* Timeline line */
+        .timeline-line::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background: linear-gradient(to bottom, #00D4FF, #7C3AED, transparent);
+            transform: translateX(-50%);
+        }
+        
+        /* Reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+ .cursor-glow { display: none; }
+        }
+    </style>
+
+    <!-- Schema.org -->
+    <script type="application/ld+json">
+    {
+ "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "AtlaStudio",
+        "url": "https://atlastudio.com",
+        "logo": "https://atlastudio.com/logo.png",
+        "description": "Premium Unity Development Company specializing in VR Development, AR Development, Gamification, Serious Games, and Enterprise Interactive Experiences.",
+        "email": "contact@atlastudio.com",
+        "sameAs": [
+            "https://www.linkedin.com/company/atlastudioo/"
+        ],
+        "contactPoint": {
+            "@type": "ContactPoint",
+            "contactType": "Sales",
+            "email": "contact@atlastudio.com"
+        },
+        "hasOfferCatalog": {
+            "@type": "OfferCatalog",
+            "name": "Unity Development Services",
+            "itemListElement": [
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Unity Development" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "VR Development" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "AR Development" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Gamification" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Serious Games" } }
+ ]
+        }
+    }
+    </script>
+</head>
+<body class="antialiased">
+
+    <!-- Custom Cursor Glow -->
+    <div class="cursor-glow hidden lg:block" id="cursorGlow"></div>
+
+    <!-- Skip to content -->
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:bg-brand-cyan focus:text-brand-dark focus:px-4 focus:py-2 focus:rounded-lg focus:font-bold">Skip to main content</a>
+
+    <!-- Navigation -->
+    <header class="fixed top-0 left-0 right-0 z-50 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-2 group" aria-label="AtlaStudio Home">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-brand-cyan to-brand-purple flex items-center justify-center text-white font-bold text-sm">A</div>
+                <span class="text-xl font-bold tracking-tight group-hover:text-brand-cyan transition-colors">AtlaStudio</span>
+            </a>
+            
+            <nav class="hidden md:flex items-center gap-8" role="navigation" aria-label="Main Navigation">
+                <a href="#services" class="text-sm font-medium text-slate-300 hover:text-white hover-underline transition-colors">Services</a>
+                <a href="#projects" class="text-sm font-medium text-slate-300 hover:text-white hover-underline transition-colors">Case Studies</a>
+                <a href="#about" class="text-sm font-medium text-slate-300 hover:text-white hover-underline transition-colors">About</a>
+                <a href="#awards" class="text-sm font-medium text-slate-300 hover:text-white hover-underline transition-colors">Awards</a>
+                <a href="#contact" class="text-sm font-medium text-slate-300 hover:text-white hover-underline transition-colors">Contact</a>
+            </nav>
+            
+            <div class="hidden md:flex items-center gap-4">
+                <a href="https://www.linkedin.com/company/atlastudioo/" target="_blank" class="text-slate-400 hover:text-brand-cyan transition-colors" aria-label="LinkedIn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+                </a>
+                <a href="#contact" class="magnetic px-5 py-2.5 bg-white text-brand-dark rounded-full text-sm font-semibold hover:bg-brand-cyan transition-colors">Book a Call</a>
+            </div>
+            
+            <button class="md:hidden text-white p-2" id="mobileMenuBtn" aria-label="Open menu">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+            </button>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div class="md:hidden fixed inset-0 bg-brand-dark/95 backdrop-blur-xl z-40 hidden opacity-0 transition-opacity duration-300" id="mobileMenu">
+            <div class="flex flex-col items-center justify-center h-full gap-8">
+                <a href="#services" class="mobile-link text-2xl font-medium text-white">Services</a>
+                <a href="#projects" class="mobile-link text-2xl font-medium text-white">Case Studies</a>
+                <a href="#about" class="mobile-link text-2xl font-medium text-white">About</a>
+                <a href="#awards" class="mobile-link text-2xl font-medium text-white">Awards</a>
+                <a href="#contact" class="mobile-link text-2xl font-medium text-white">Contact</a>
+                <a href="#contact" class="mt-4 px-8 py-3 bg-white text-brand-dark rounded-full font-semibold">Book a Call</a>
+            </div>
+            <button class="absolute top-6 right-6 text-white p-2" id="closeMobileMenu" aria-label="Close menu">
+                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            </button>
+        </div>
+    </header>
+
+    <main id="main-content">
+
+ <!-- Hero Section -->
+        <section class="relative min-h-dvh flex items-center justify-center px-6 overflow-hidden pt-20">
+            <!-- Background ambient gradients -->
+            <div class="absolute top-0 left-1/4 w-96 h-96 bg-brand-purple/20 rounded-full blur-[120px] animate-blob -z-10"></div>
+            <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-brand-cyan/10 rounded-full blur-[120px] animate-blob animation-delay-2000 -z-10"></div>
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-brand-amber/5 rounded-full blur-[150px] -z-10"></div>
+            
+            <div class="max-w-7xl mx-auto w-full grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+                <!-- Left Content -->
+                <div class="space-y-8 z-10">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full glass text-xs font-medium text-brand-cyan uppercase tracking-wider border-brand-cyan/20">
+                        <span class="w-1.5 h-1.5 rounded-full bg-brand-cyan animate-pulse"></span>
+                        Enterprise Unity Development Studio
+                    </div>
+                    
+                    <h1 class="text-4xl md:text-6xl lg:text-7xl font-bold leading-[1.1] tracking-tight">
+                        Building Award-Winning <span class="text-gradient-cyan">Unity Experiences</span> for Businesses Worldwide
+                    </h1>
+                    
+                    <p class="text-lg md:text-xl text-slate-400 leading-relaxed max-w-xl">
+                        We design and develop premium Games, VR, AR, Gamification and Serious Game solutions that help businesses engage, educate and innovate.
+                    </p>
+                    
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#contact" class="magnetic group relative px-8 py-4 bg-white text-brand-dark rounded-full font-bold overflow-hidden transition-all hover:shadow-[0_0_40px_rgba(0,212,255,0.3)]">
+                            <span class="relative z-10 flex items-center gap-2">
+                                Book Free Consultation
+                                <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                            </span>
+                        </a>
+                        <a href="#projects" class="magnetic px-8 py-4 rounded-full font-semibold border border-slate-700 text-white hover:border-brand-cyan hover:text-brand-cyan transition-all backdrop-blur-sm bg-white/5">
+                            View Case Studies
+                        </a>
+                    </div>
+                    
+ <div class="flex items-center gap-6 pt-4">
+                        <div class="flex -space-x-2">
+                            <div class="w-8 h-8 rounded-full bg-slate-700 border-2 border-brand-dark"></div>
+                            <div class="w-8 h-8 rounded-full bg-slate-600 border-2 border-brand-dark"></div>
+                            <div class="w-8 h-8 rounded-full bg-slate-500 border-2 border-brand-dark"></div>
+                        </div>
+                        <p class="text-sm text-slate-400"><span class="text-white font-semibold">50+</span> Enterprise projects delivered</p>
+                    </div>
+                </div>
+                
+                <!-- Right Composition -->
+                <div class="relative hidden lg:flex items-center justify-center h-[600px]">
+                    <!-- Central orb -->
+                    <div class="absolute w-64 h-64 rounded-full hero-orb blur-xl"></div>
+                    <div class="absolute w-48 h-48 rounded-full bg-gradient-to-br from-brand-cyan/20 to-brand-purple/20 backdrop-blur-3xl border border-white/10"></div>
+                    
+                    <!-- Rings -->
+                    <div class="hero-ring w-[400px] h-[400px] animate-spin-slow"></div>
+                    <div class="hero-ring w-[320px] h-[320px] border-brand-purple/20" style="transform: translate(-50%, -50%) rotateX(60deg) rotateY(20deg);"></div>
+                    <div class="hero-ring w-[500px] h-[500px] border-brand-cyan/10 border-dashed" style="transform: translate(-50%, -50%) rotateX(70deg);"></div>
+                    
+                    <!-- Floating elements -->
+                    <div class="absolute top-10 right-10 glass-card p-4 rounded-2xl animate-float shadow-2xl border-t border-l border-white/10">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-lg bg-brand-cyan/20 flex items-center justify-center text-brand-cyan">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M210a8 8 0 0 1 8-8v18a8 8 0 0 1-8-8Z"/><path d="M10 10a8 8 0 0 1 8 88 8 0 0 1-8-8Z"/><path d="M10 2a8 8 0 0 1 8 8"/><circle cx="14" cy="14" r="2"/></svg>
+                            </div>
+                            <div>
+                                <div class="text-xs text-slate-400">VR Experience</div>
+                                <div class="text-sm font-bold">Meta Quest 3</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="absolute bottom-20 left-0 glass-card p-4 rounded-2xl animate-float shadow-2xl border-t border-l border-white/10" style="animation-delay: 1s;">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-lg bg-brand-purple/20 flex items-center justify-center text-brand-purple">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>
+                            </div>
+                            <div>
+                                <div class="text-xs text-slate-400">AR Application</div>
+                                <div class="text-sm font-bold">AR Foundation</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="absolute top-1/3 left-10 glass-card p-3 rounded-xl shadow-xl border-t border-l border-white/10">
+                        <div class="flex items-center gap-2">
+                            <div class="w-3 h-3 rounded-full bg-green-400 animate-pulse"></div>
+                            <span class="text-xs font-mono text-green-400">Unity 6 LTS</span>
+                        </div>
+                        <div class="mt-2 font-mono text-[10px] text-slate-400">Build successful<br/>FPS: 120</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trust / Logos -->
+        <section class="py-16 border-y border-white/5 relative z-10" id="trust">
+            <div class="max-w-7xl mx-auto px-6">
+                <p class="text-center text-sm font-medium text-slate-500 uppercase tracking-widest mb-10 gs-reveal">Trusted by Industry Leaders</p>
+                <div class="flex flex-wrap items-center justify-center gap-10 md:gap-16 lg:gap-20">
+                    <div class="gs-reveal text-xl md:text-2xl font-bold text-slate-500 hover:text-white transition-all duration-500 cursor-default">INWI</div>
+                    <div class="gs-reveal text-xl md:text-2xl font-bold text-slate-500 hover:text-white transition-all duration-500 cursor-default tracking-tighter">GAMESCOM</div>
+                    <div class="gs-reveal text-lg md:text-xl font-semibold text-slate-500 hover:text-white transition-all duration-500 cursor-default">Morocco Gaming Expo</div>
+                    <div class="gs-reveal text-lg md:text-xl font-semibold text-slate-500 hover:text-white transition-all duration-500 cursor-default">Video Game Incubator</div>
+                    <div class="gs-reveal text-xl md:text-2xl font-bold text-slate-500 hover:text-white transition-all duration-500 cursor-default tracking-wide">Morocco Now</div>
+                    <div class="gs-reveal text-xl md:text-2xl font-bold text-slate-500 hover:text-white transition-all duration-500 cursor-default">AMDIE</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services -->
+        <section id="services" class="py-32 relative">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="max-w-3xl mb-20">
+                    <h2 class="text-sm font-medium text-brand-cyan uppercase tracking-widest mb-4 gs-reveal">Enterprise Solutions</h2>
+                    <h3 class="text-3xl md:text-5xl font-bold mb-6 gs-reveal">End-to-end Unity Development for every platform</h3>
+                    <p class="text-lg text-slate-400 gs-reveal">From concept to deployment, we engineer immersive software that drives measurable business outcomes.</p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Service 1 -->
+                    <div class="group gs-reveal glass-card p-8 rounded-2xl hover:border-brand-cyan/50 transition-all duration-500 hover:-translate-y-1">
+                        <div class="w-14 h-14 rounded-xl bg-brand-cyan/10 flex items-center justify-center text-brand-cyan mb-6 group-hover:scale-110 transition-transform duration-500">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Unity Development</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">Custom Unity game development and enterprise application engineering for mobile, PC and console platforms.</p>
+                    </div>
+                    
+                    <!-- Service 2 -->
+                    <div class="group gs-reveal glass-card p-8 rounded-2xl hover:border-brand-purple/50 transition-all duration-500 hover:-translate-y-1">
+                        <div class="w-14 h-14 rounded-xl bg-brand-purple/10 flex items-center justify-center text-brand-purple mb-6 group-hover:scale-110 transition-transform duration-500">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11h4M8 9v4"/><path d="M7 2h10l4 4v16a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6l4-4Z"/><path d="M12 14v7"/><path d="M9 17h6"/></svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Game Development</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">Full-cycle mobile game development and PC game development with optimized mechanics and stunning visuals.</p>
+                    </div>
+                    
+                    <!-- Service 3 -->
+                    <div class="group gs-reveal glass-card p-8 rounded-2xl hover:border-brand-cyan/50 transition-all duration-500 hover:-translate-y-1">
+                        <div class="w-14 h-14 rounded-xl bg-brand-cyan/10 flex items-center justify-center text-brand-cyan mb-6 group-hover:scale-110 transition-transform duration-500">
+ <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10a8 8 0 0 1 8-8v18a8 8 0 0 1-8-8Z"/><path d="M10 10a8 8 0 0 1 8 8 8 8 0 0 1-8-8Z"/><path d="M10 2a8 8 0 0 1 8 8"/><circle cx="14" cy="14" r="2"/></svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">VR Development</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">Immersive VR development for Meta Quest and enterprise headsets, from training simulation to interactive experiences.</p>
+                    </div>
+                    
+                    <!-- Service 4 -->
+                    <div class="group gs-reveal glass-card p-8 rounded-2xl hover:border-brand-amber/50 transition-all duration-500 hover:-translate-y-1">
+                        <div class="w-14 h-14 rounded-xl bg-brand-amber/10 flex items-center justify-center text-brand-amber mb-6 group-hover:scale-110 transition-transform duration-500">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">AR Development</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">Augmented reality overlays for mobile and wearables using AR Foundation and native ARKit / ARCore.</p>
+                    </div>
+                    
+                    <!-- Service 5 -->
+                    <div class="group gs-reveal glass-card p-8 rounded-2xl hover:border-brand-purple/50 transition-all duration-500 hover:-translate-y-1">
+                        <div class="w-14 h-14 rounded-xl bg-brand-purple/10 flex items-center justify-center text-brand-purple mb-6 group-hover:scale-110 transition-transform duration-500">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Gamification</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">Strategic gamification systems that boost user retention, learning outcomes and employee productivity.</p>
+                    </div>
+                    
+                    <!-- Service 6 -->
+                    <div class="group gs-reveal glass-card p-8 rounded-2xl hover:border-brand-cyan/50 transition-all duration-500 hover:-translate-y-1">
+                        <div class="w-14 h-14 rounded-xl bg-brand-cyan/10 flex items-center justify-center text-brand-cyan mb-6 group-hover:scale-110 transition-transform duration-500">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-6 10 6-10 6z"/><path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"/></svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Serious Games</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">Educational games and training simulation software designed to teach, assess and certify at scale.</p>
+                    </div>
+                    
+                    <!-- Service 7 -->
+                    <div class="group gs-reveal glass-card p-8 rounded-2xl hover:border-brand-amber/50 transition-all duration-500 hover:-translate-y-1">
+                        <div class="w-14 h-14 rounded-xl bg-brand-amber/10 flex items-center justify-center text-brand-amber mb-6 group-hover:scale-110 transition-transform duration-500">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Multiplayer</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">Unity multiplayer development with Photon, Netcode and dedicated server architecture for real-time gameplay.</p>
+                    </div>
+                    
+                    <!-- Service 8 -->
+                    <div class="group gs-reveal glass-card p-8 rounded-2xl hover:border-brand-cyan/50 transition-all duration-500 hover:-translate-y-1">
+                        <div class="w-14 h-14 rounded-xl bg-brand-cyan/10 flex items-center justify-center text-brand-cyan mb-6 group-hover:scale-110 transition-transform duration-500">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.36818.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/><path d="m15 5 3 3"/></svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Consulting</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">Unity consulting and architecture reviews to de-risk projects, optimize pipelines and accelerate delivery.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Choose Us -->
+        <section id="about" class="py-32 relative overflow-hidden">
+            <div class="absolute left-0 top-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-brand-purple/5 rounded-full blur-[100px]"></div>
+            
+            <div class="max-w-7xl mx-auto px-6 relative z-10">
+                <div class="max-w-3xl mb-20">
+                    <h2 class="text-sm font-medium text-brand-cyan uppercase tracking-widest mb-4 gs-reveal">Why Choose Us</h2>
+                    <h3 class="text-3xl md:text-5xl font-bold gs-reveal">The partner enterprises trust for immersive software</h3>
+                </div>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="gs-reveal flex gap-5">
+                        <div class="flex-shrink-0 w-12 h-12 rounded-full border border-brand-cyan/30 flex items-center justify-center text-brand-cyan font-bold">1</div>
+                        <div>
+                            <h4 class="text-xl font-bold mb-2">9+ Years Experience</h4>
+                            <p class="text-slate-400 text-sm leading-relaxed">Deep expertise in Unity development, interactive media and interactive experiences since2015.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="gs-reveal flex gap-5">
+                        <div class="flex-shrink-0 w-12 h-12 rounded-full border border-brand-purple/30 flex items-center justify-center text-brand-purple font-bold">2</div>
+                        <div>
+                            <h4 class="text-xl font-bold mb-2">Enterprise Quality</h4>
+                            <p class="text-slate-400 text-sm leading-relaxed">Code standards, CI/CD, automated testing and documentation that satisfy Fortune 500 procurement.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="gs-reveal flex gap-5">
+                        <div class="flex-shrink-0 w-12 h-12 rounded-full border border-brand-amber/30 flex items-center justify-center text-brand-amber font-bold">3</div>
+                        <div>
+                            <h4 class="text-xl font-bold mb-2">Agile Development</h4>
+                            <p class="text-slate-400 text-sm leading-relaxed">Two-week sprints with transparent reporting, early playable builds and continuous stakeholder feedback.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="gs-reveal flex gap-5">
+                        <div class="flex-shrink-0 w-12 h-12 rounded-full border border-brand-cyan/30 flex items-center justify-center text-brand-cyan font-bold">4</div>
+                        <div>
+                            <h4 class="text-xl font-bold mb-2">Cross Platform</h4>
+                            <p class="text-slate-400 text-sm leading-relaxed">Single Unity codebase deployed to iOS, Android, Windows, macOS, WebGL, VR and console.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="gs-reveal flex gap-5">
+                        <div class="flex-shrink-0 w-12 h-12 rounded-full border border-brand-purple/30 flex items-center justify-center text-brand-purple font-bold">5</div>
+                        <div>
+                            <h4 class="text-xl font-bold mb-2">Unity Experts</h4>
+                            <p class="text-slate-400 text-sm leading-relaxed">Certified Unity developers and technical artists who push the engine to its performance limits.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="gs-reveal flex gap-5">
+                        <div class="flex-shrink-0 w-12 h-12 rounded-full border border-brand-amber/30 flex items-center justify-center text-brand-amber font-bold">6</div>
+                        <div>
+                            <h4 class="text-xl font-bold mb-2">Business Focused</h4>
+                            <p class="text-slate-400 text-sm leading-relaxed">We measure success by your KPIs — user engagement, learning retention, process efficiency and ROI.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Projects -->
+        <section id="projects" class="py-32 bg-brand-surface/50">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+                    <div class="max-w-2xl">
+                        <h2 class="text-sm font-medium text-brand-purple uppercase tracking-widest mb-4 gs-reveal">Case Studies</h2>
+                        <h3 class="text-3xl md:text-5xl font-bold gs-reveal">Featured Projects</h3>
+                    </div>
+                    <p class="text-slate-400 max-w-md gs-reveal">A selection of enterprise and consumer projects demonstrating our range across industries.</p>
+                </div>
+                
+                <!-- Project 1 -->
+ <article class="gs-reveal mb-20 group">
+                    <div class="grid lg:grid-cols-2 gap-12 items-center">
+                        <div class="relative overflow-hidden rounded-2xl aspect-video bg-brand-panel border border-white/5 shadow-2xl">
+                            <img src="https://images.unsplash.com/photo-1622979135225-d2ba269fb1bd?q=80&w=2000&auto=format&fit=crop" alt="VR training simulation application interface for enterprise clients" class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-700" loading="lazy" width="800" height="450">
+                            <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/80 to-transparent"></div>
+                        </div>
+                        <div>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="px-3 py-1 rounded-full bg-brand-cyan/10 text-brand-cyan text-xs font-medium border border-brand-cyan/20">VR Development</span>
+                                <span class="px-3 py-1 rounded-full bg-brand-purple/10 text-brand-purple text-xs font-medium border border-brand-purple/20">Enterprise</span>
+                            </div>
+                            <h3 class="text-2xl md:text-3xl font-bold mb-4">Industrial Safety Training VR</h3>
+                            <div class="space-y-4 text-slate-400 mb-8">
+                                <div>
+                                    <span class="text-white font-semibold text-sm uppercase tracking-wider">Challenge</span>
+                                    <p class="text-sm mt-1">Reduce workplace incidents in high-risk manufacturing environments with costly physical training.</p>
+                                </div>
+                                <div>
+                                    <span class="text-white font-semibold text-sm uppercase tracking-wider">Solution</span>
+                                    <p class="text-sm mt-1">A multiplayer VR training simulation with haptic feedback, realistic physics and performance analytics dashboard.</p>
+                                </div>
+                                <div>
+                                    <span class="text-white font-semibold text-sm uppercase tracking-wider">Results</span>
+                                    <p class="text-sm mt-1">60% reduction in training costs, 40% faster onboarding, zero injuries during VR-certified cohort pilot.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex flex-wrap gap-3">
+                                <span class="text-xs text-slate-500 border border-slate-700 px-3 py-1 rounded-full">Unity</span>
+                                <span class="text-xs text-slate-500 border border-slate-700 px-3 py-1 rounded-full">Meta Quest 3</span>
+                                <span class="text-xs text-slate-500 border border-slate-700 px-3 py-1 rounded-full">Photon</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+                
+                <!-- Project 2 -->
+                <article class="gs-reveal mb-20 group">
+                    <div class="grid lg:grid-cols-2 gap-12 items-center">
+                        <div class="order-2 lg:order-1">
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="px-3 py-1 rounded-full bg-brand-amber/10 text-brand-amber text-xs font-medium border border-brand-amber/20">Gamification</span>
+                                <span class="px-3 py-1 rounded-full bg-brand-purple/10 text-brand-purple text-xs font-medium border border-brand-purple/20">Mobile</span>
+                            </div>
+                            <h3 class="text-2xl md:text-3xl font-bold mb-4">Draw Save Puzzle —2M+ Players</h3>
+                            
+                            <div class="space-y-4 text-slate-400 mb-8">
+                                <div>
+                                    <span class="text-white font-semibold text-sm uppercase tracking-wider">Challenge</span>
+                                    <p class="text-sm mt-1">Create an accessible, addictive hyper-casual mobile game with strong retention and low CPI.</p>
+                                </div>
+                                <div>
+                                    <span class="text-white font-semibold text-sm uppercase tracking-wider">Solution</span>
+                                    <p class="text-sm mt-1">Physics-based drawing puzzles with procedural difficulty curves, social sharing and seasonal content updates.</p>
+                                </div>
+                                <div>
+                                    <span class="text-white font-semibold text-sm uppercase tracking-wider">Results</span>
+                                    <p class="text-sm mt-1">2M+ downloads, 4.8/5 store rating, featured on multiple publisher portals, top 10 in puzzle category.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex flex-wrap gap-3">
+                                <span class="text-xs text-slate-500 border border-slate-700 px-3 py-1 rounded-full">Unity</span>
+                                <span class="text-xs text-slate-500 border border-slate-700 px-3 py-1 rounded-full">C#</span>
+                                <span class="text-xs text-slate-500 border border-slate-700 px-3 py-1 rounded-full">Firebase</span>
+                            </div>
+                        </div>
+                        <div class="order-1 lg:order-2 relative overflow-hidden rounded-2xl aspect-video bg-brand-panel border border-white/5 shadow-2xl">
+                            <img src="https://images.unsplash.com/photo-1612287230217-8c7c6c170b96?q=80&w=2000&auto=format&fit=crop" alt="Mobile puzzle game screenshot showing interactive drawing gameplay mechanics" class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-700" loading="lazy" width="800" height="450">
+                            <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/80 to-transparent"></div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Achievements -->
+        <section id="awards" class="py-32 relative">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="grid lg:grid-cols-2 gap-16 items-center">
+                    <!-- Left: Award Photo -->
+                    <div class="gs-reveal relative">
+                        <div class="absolute -inset-4 bg-gradient-to-tr from-brand-amber/20 to-brand-purple/20 rounded-3xl blur-2xl -z-10"></div>
+                        <div class="relative rounded-2xl overflow-hidden border border-white/10 shadow-2xl">
+                            <img src="award-photo.jpg" alt="Elmehdi Dair receiving the INWI Gamification Award at ceremony" class="w-full object-cover aspect-[4/5] bg-brand-panel" loading="lazy" width="600" height="750" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+ <div class="hidden absolute inset-0 bg-brand-panel flex-col items-center justify-center text-center p-8">
+                                <div class="w-16 h-16 rounded-full bg-brand-amber/20 flex items-center justify-center text-brand-amber mb-4">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+                                </div>
+                                <p class="text-white font-bold">Add Your Award Photo</p>
+                                <p class="text-slate-400 text-sm mt-2">Replace this placeholder with your INWI award image</p>
+                            </div>
+                        </div>
+                        <!-- Floating badge -->
+                        <div class="absolute -bottom-6 -right-6 glass-card p-4 rounded-xl shadow-xl border-t border-l border-brand-amber/30">
+                            <div class="flex items-center gap-3">
+                                <div class="text-3xl font-bold text-brand-amber">1st</div>
+                                <div class="text-sm leading-tight">
+                                    <div class="text-white font-bold">INWI Challenge</div>
+                                    <div class="text-slate-400 text-xs">Winner 2024</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Right: Timeline -->
+                    <div class="gs-reveal">
+                        <h2 class="text-sm font-medium text-brand-amber uppercase tracking-widest mb-4">Track Record</h2>
+                        <h3 class="text-3xl md:text-5xl font-bold mb-12">Awards &amp; Recognition</h3>
+                        
+                        <div class="relative space-y-12">
+                            <div class="absolute left-[19px] top-2 bottom-2 w-px bg-gradient-to-b from-brand-amber via-brand-cyan to-transparent"></div>
+                            
+                            <div class="relative pl-14">
+                                <div class="absolute left-0 top-0 w-10 h-10 rounded-full bg-brand-amber/20 border border-brand-amber flex items-center justify-center text-brand-amber">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+                                </div>
+                                <div>
+ <h4 class="text-xl font-bold mb-2 text-white">Winner — INWI Gamification Challenge</h4>
+                                    <p class="text-slate-400 text-sm leading-relaxed">Recognized for innovative gamification mechanics and enterprise-grade interactive experiences.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="relative pl-14">
+                                <div class="absolute left-0 top-0 w-10 h-10 rounded-full bg-brand-cyan/20 border border-brand-cyan flex items-center justify-center text-brand-cyan">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>
+                                </div>
+                                <div>
+                                    <h4 class="text-xl font-bold mb-2 text-white">Featured at Morocco Gaming Expo</h4>
+                                    <p class="text-slate-400 text-sm leading-relaxed">Showcased serious games and VR solutions to industry leaders and government stakeholders.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="relative pl-14">
+                                <div class="absolute left-0 top-0 w-10 h-10 rounded-full bg-brand-purple/20 border border-brand-purple flex items-center justify-center text-brand-purple">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                                </div>
+                                <div>
+                                    <h4 class="text-xl font-bold mb-2 text-white">Exhibitor at Gamescom 2026</h4>
+                                    <p class="text-slate-400 text-sm leading-relaxed">Selected to exhibit at the world's largest gaming convention, networking with global publishers.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="relative pl-14">
+                                <div class="absolute left-0 top-0 w-10 h-10 rounded-full bg-white/10 border border-white/30 flex items-center justify-center text-white">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M14 13c-.52 0-.98.12-1.35.36a2.5 2.5 0 0 0-.95 1.03c-.2.42-.28.9-.24 1.36a2.1 2.1 0 0 0 .7 1.38c.33.27.73.42 1.15.43"/><path d="M18 18h-2.63a2.73 2.73 0 0 1-1.79-.742.7 2.7 0 0 1-.71-2.87A1.76 1.76 0 0 1 14 12.5V10a8 8 0 0 0-4-6.93"/><path d="M8 10a4 4 0 0 1 7.46-1.5"/></svg>
+                                </div>
+                                <div>
+                                    <h4 class="text-xl font-bold mb-2 text-white">Participant in Video Game Incubator</h4>
+                                    <p class="text-slate-400 text-sm leading-relaxed">Graduated from a competitive incubator program with mentorship from top Unity experts and investors.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Founder -->
+        <section class="py-32 bg-brand-surface/30 border-y border-white/5">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="grid md:grid-cols-2 gap-16 items-center">
+                    <div class="gs-reveal order-2 md:order-1">
+                        <h2 class="text-sm font-medium text-brand-cyan uppercase tracking-widest mb-4">Leadership</h2>
+                        <h3 class="text-3xl md:text-5xl font-bold mb-6">Meet the Founder</h3>
+                        
+                        <div class="flex items-center gap-4 mb-6">
+                            <div>
+                                <p class="text-2xl font-bold text-white">Elmehdi Dair</p>
+                                <p class="text-brand-cyan font-medium">CEO &amp; Founder</p>
+                            </div>
+                        </div>
+                        
+                        <p class="text-slate-400 leading-relaxed mb-6">
+                            Elmehdi Dair is a Unity Developer, VR/AR Expert and Gamification Expert with a passion for merging technology and human-centered design. Under his leadership, AtlaStudio has evolved from an indie passion project into a premium studio trusted by enterprises and institutions across multiple continents.
+                        </p>
+                        <p class="text-slate-400 leading-relaxed mb-8">
+                            His hands-on approach ensures every project meets AAA engineering standards while delivering tangible business value — whether through immersive training platforms or award-winning consumer games.
+                        </p>
+                        
+                        <div class="flex flex-wrap gap-3 mb-8">
+                            <span class="px-3 py-1.5 rounded-full glass text-xs font-medium text-slate-300">Unity Developer</span>
+                            <span class="px-3 py-1.5 rounded-full glass text-xs font-medium text-slate-300">VR/AR Expert</span>
+                            <span class="px-3 py-1.5 rounded-full glass text-xs font-medium text-slate-300">Gamification Expert</span>
+                        </div>
+                        
+                        <a href="https://www.linkedin.com/company/atlastudioo/" target="_blank" class="magnetic inline-flex items-center gap-2 px-6 py-3 bg-brand-panel hover:bg-[#0a66c2] border border-white/10 rounded-full text-white font-medium transition-all">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+                            Connect on LinkedIn
+                        </a>
+                    </div>
+                    
+                    <div class="gs-reveal order-1 md:order-2 relative">
+                        <div class="absolute -inset-4 bg-gradient-to-tr from-brand-cyan/10 to-brand-purple/10 rounded-3xl blur-2xl"></div>
+                        <div class="relative rounded-2xl overflow-hidden border border-white/10 aspect-[3/4] md:aspect-square bg-brand-panel">
+                            <img src="founder.jpg" alt="Elmehdi Dair, CEO and Founder of AtlaStudio" class="w-full h-full object-cover" loading="lazy" width="600" height="600" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="hidden absolute inset-0 bg-brand-panel flex-col items-center justify-center text-center p-8">
+                                <div class="w-16 h-16 rounded-full bg-brand-cyan/20 flex items-center justify-center text-brand-cyan mb-4">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                                </div>
+                                <p class="text-white font-bold">Add Founder Photo</p>
+ <p class="text-slate-400 text-sm mt-2">Replace this placeholder with founder.jpg</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Technologies -->
+        <section class="py-32">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="text-center max-w-2xl mx-auto mb-16">
+                    <h2 class="text-sm font-medium text-brand-purple uppercase tracking-widest mb-4 gs-reveal">Stack</h2>
+                    <h3 class="text-3xl md:text-5xl font-bold gs-reveal">Technology Expertise</h3>
+                </div>
+                
+                <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+                    <div class="gs-reveal glass-card p-6 rounded-xl flex flex-col items-center justify-center gap-3 hover:border-brand-cyan/50 transition-colors group">
+                        <span class="text-lg font-bold text-slate-300 group-hover:text-brand-cyan transition-colors">Unity</span>
+                    </div>
+                    <div class="gs-reveal glass-card p-6 rounded-xl flex flex-col items-center justify-center gap-3 hover:border-brand-purple/50 transition-colors group">
+                        <span class="text-lg font-bold text-slate-300 group-hover:text-brand-purple transition-colors">C#</span>
+                    </div>
+                    <div class="gs-reveal glass-card p-6 rounded-xl flex flex-col items-center justify-center gap-3 hover:border-brand-amber/50 transition-colors group">
+                        <span class="text-lg font-bold text-slate-300 group-hover:text-brand-amber transition-colors">Photon</span>
+                    </div>
+                    <div class="gs-reveal glass-card p-6 rounded-xl flex flex-col items-center justify-center gap-3 hover:border-brand-cyan/50 transition-colors group">
+                        <span class="text-lg font-bold text-slate-300 group-hover:text-brand-cyan transition-colors">Meta Quest</span>
+                    </div>
+                    <div class="gs-reveal glass-card p-6 rounded-xl flex flex-col items-center justify-center gap-3 hover:border-brand-purple/50 transition-colors group">
+                        <span class="text-lg font-bold text-slate-300 group-hover:text-brand-purple transition-colors">AR Foundation</span>
+                    </div>
+                    <div class="gs-reveal glass-card p-6 rounded-xl flex flex-col items-center justify-center gap-3 hover:border-brand-amber/50 transition-colors group">
+                        <span class="text-lg font-bold text-slate-300 group-hover:text-brand-amber transition-colors">Firebase</span>
+                    </div>
+                    <div class="gs-reveal glass-card p-6 rounded-xl flex flex-col items-center justify-center gap-3 hover:border-brand-cyan/50 transition-colors group">
+                        <span class="text-lg font-bold text-slate-300 group-hover:text-brand-cyan transition-colors">PlayFab</span>
+                    </div>
+                    <div class="gs-reveal glass-card p-6 rounded-xl flex flex-col items-center justify-center gap-3 hover:border-brand-purple/50 transition-colors group">
+                        <span class="text-lg font-bold text-slate-300 group-hover:text-brand-purple transition-colors">Steam</span>
+                    </div>
+                    <div class="gs-reveal glass-card p-6 rounded-xl flex flex-col items-center justify-center gap-3 hover:border-brand-amber/50 transition-colors group">
+                        <span class="text-lg font-bold text-slate-300 group-hover:text-brand-amber transition-colors">WebGL</span>
+                    </div>
+                    <div class="gs-reveal glass-card p-6 rounded-xl flex flex-col items-center justify-center gap-3 hover:border-brand-cyan/50 transition-colors group">
+                        <span class="text-lg font-bold text-slate-300 group-hover:text-brand-cyan transition-colors">Android</span>
+                    </div>
+                    <div class="gs-reveal glass-card p-6 rounded-xl flex flex-col items-center justify-center gap-3 hover:border-brand-purple/50 transition-colors group">
+                        <span class="text-lg font-bold text-slate-300 group-hover:text-brand-purple transition-colors">iOS</span>
+                    </div>
+                    <div class="gs-reveal glass-card p-6 rounded-xl flex flex-col items-center justify-center gap-3 hover:border-brand-amber/50 transition-colors group">
+                        <span class="text-lg font-bold text-slate-300 group-hover:text-brand-amber transition-colors">Windows</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats -->
+        <section class="py-32 relative overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-r from-brand-cyan/5 to-brand-purple/5"></div>
+            <div class="max-w-7xl mx-auto px-6 relative z-10">
+                <div class="grid grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-12">
+                    <div class="gs-reveal text-center">
+                        <div class="text-4xl md:text-6xl font-bold text-gradient-cyan mb-2 counter" data-target="50">0</div>
+                        <div class="text-sm text-slate-400 uppercase tracking-wider font-medium">Projects Completed</div>
+                    </div>
+                    <div class="gs-reveal text-center">
+                        <div class="text-4xl md:text-6xl font-bold text-gradient-amber mb-2 counter" data-target="30">0</div>
+                        <div class="text-sm text-slate-400 uppercase tracking-wider font-medium">Enterprise Clients</div>
+                    </div>
+                    <div class="gs-reveal text-center">
+                        <div class="text-4xl md:text-6xl font-bold text-gradient-cyan mb-2 counter" data-target="9">0</div>
+                        <div class="text-sm text-slate-400 uppercase tracking-wider font-medium">Years Experience</div>
+                    </div>
+                    <div class="gs-reveal text-center">
+                        <div class="text-4xl md:text-6xl font-bold text-gradient-amber mb-2 counter" data-target="12">0</div>
+                        <div class="text-sm text-slate-400 uppercase tracking-wider font-medium">Countries Served</div>
+                    </div>
+                    <div class="gs-reveal text-center">
+                        <div class="text-4xl md:text-6xl font-bold text-gradient-cyan mb-2"><span class="counter" data-target="2">0</span>M+</div>
+                        <div class="text-sm text-slate-400 uppercase tracking-wider font-medium">Downloads</div>
+                    </div>
+                    <div class="gs-reveal text-center">
+                        <div class="text-4xl md:text-6xl font-bold text-gradient-amber mb-2"><span class="counter" data-target="1">0</span>M+</div>
+                        <div class="text-sm text-slate-400 uppercase tracking-wider font-medium">Active Players</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="py-32">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="text-sm font-medium text-brand-cyan uppercase tracking-widest mb-4 gs-reveal">Testimonials</h2>
+                    <h3 class="text-3xl md:text-5xl font-bold gs-reveal">Client Feedback</h3>
+                </div>
+                
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="gs-reveal glass-card p-8 rounded-2xl relative">
+                        <svg class="w-10 h-10 text-brand-cyan/20 mb-6" fill="currentColor" viewBox="0 0 24 24"><path d="M14 17a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2v4h-2v-4h-2zm-8 0a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H8v4H6v-4H4z"/></svg>
+                        <p class="text-slate-300 leading-relaxed mb-6">"AtlaStudio transformed our safety training program. The VR simulation they built reduced our onboarding time by 40% and received outstanding feedback from our workforce."</p>
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-brand-cyan to-brand-purple"></div>
+                            <div>
+                                <div class="font-bold text-sm">Enterprise Client</div>
+                                <div class="text-slate-500 text-xs">Industrial Training Director</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="gs-reveal glass-card p-8 rounded-2xl relative">
+                        <svg class="w-10 h-10 text-brand-purple/20 mb-6" fill="currentColor" viewBox="0 0 24 24"><path d="M14 17a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2v4h-2v-4h-2zm-8 0a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H8v4H6v-4H4z"/></svg>
+                        <p class="text-slate-300 leading-relaxed mb-6">"The gamification mechanics AtlaStudio implemented in our educational platform increased student engagement by 300%. Their Unity experts are world-class professionals."</p>
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-brand-purple to-brand-amber"></div>
+                            <div>
+                                <div class="font-bold text-sm">EdTech Partner</div>
+                                <div class="text-slate-500 text-xs">Product Lead</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="gs-reveal glass-card p-8 rounded-2xl relative">
+                        <svg class="w-10 h-10 text-brand-amber/20 mb-6" fill="currentColor" viewBox="0 0 24 24"><path d="M14 17a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2v4h-2v-4h-2zm-8 0a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H8v4H6v-4H4z"/></svg>
+                        <p class="text-slate-300 leading-relaxed mb-6">"Professional, agile and technically exceptional. AtlaStudio delivered our AR retail experience on time and under budget, driving record foot traffic during launch week."</p>
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-brand-amber to-brand-cyan"></div>
+                            <div>
+                                <div class="font-bold text-sm">Retail Innovator</div>
+                                <div class="text-slate-500 text-xs">CMO</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Partners -->
+        <section class="py-24 border-y border-white/5">
+            <div class="max-w-4xl mx-auto px-6 text-center">
+                <h2 class="text-sm font-medium text-slate-500 uppercase tracking-widest mb-12 gs-reveal">Partners</h2>
+                <div class="flex flex-wrap items-center justify-center gap-16">
+                    <div class="gs-reveal text-3xl md:text-4xl font-bold text-white tracking-tight hover:text-brand-cyan transition-colors cursor-default">INWI</div>
+                    <div class="gs-reveal text-2xl md:text-3xl font-semibold text-slate-600 hover:text-white transition-colors cursor-default">Future Partner</div>
+                    <div class="gs-reveal text-2xl md:text-3xl font-semibold text-slate-600 hover:text-white transition-colors cursor-default">Future Partner</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact" class="py-32 relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-[600px] h-[600px] bg-brand-cyan/5 rounded-full blur-[120px] -z-10"></div>
+            <div class="absolute bottom-0 left-0 w-[400px] h-[400px] bg-brand-purple/5 rounded-full blur-[100px] -z-10"></div>
+            
+            <div class="max-w-5xl mx-auto px-6 text-center">
+                <div class="gs-reveal inline-flex items-center gap-2 px-3 py-1 rounded-full glass text-xs font-medium text-brand-amber uppercase tracking-wider border-brand-amber/20 mb-6">
+ Start a Conversation
+                </div>
+                <h2 class="text-4xl md:text-6xl lg:text-7xl font-bold mb-8 gs-reveal leading-tight">Let's Build Something <span class="text-gradient-cyan">Amazing</span> Together</h2>
+                <p class="text-lg md:text-xl text-slate-400 mb-12 max-w-2xl mx-auto gs-reveal">Whether you need a Unity Development Company for your next game, a VR training simulation or enterprise gamification, we are ready to deliver.</p>
+                
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16 gs-reveal">
+                    <a href="https://calendly.com" target="_blank" class="magnetic group px-8 py-4 bg-white text-brand-dark rounded-full font-bold hover:bg-brand-cyan transition-colors flex items-center gap-2">
+                        Book Free Consultation
+                        <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                    </a>
+                    <a href="mailto:contact@atlastudio.com" class="magnetic px-8 py-4 rounded-full font-semibold border border-slate-700 text-white hover:border-brand-cyan hover:text-brand-cyan transition-all">contact@atlastudio.com</a>
+                </div>
+                
+                <div class="flex flex-wrap items-center justify-center gap-8 gs-reveal">
+                    <a href="https://www.linkedin.com/company/atlastudioo/" target="_blank" class="flex items-center gap-2 text-slate-400 hover:text-brand-cyan transition-colors group">
+                        <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+                        <span class="text-sm font-medium">LinkedIn</span>
+                    </a>
+                    <a href="https://wa.me/2126XXXXXXXX" target="_blank" class="flex items-center gap-2 text-slate-400 hover:text-green-400 transition-colors group">
+                        <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                        <span class="text-sm font-medium">WhatsApp</span>
+                    </a>
+                    <div class="flex items-center gap-2 text-slate-400">
+                        <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                        <span class="text-sm font-medium">contact@atlastudio.com</span>
+                    </div>
+                </div>
+ <p class="mt-12 text-sm text-slate-500 gs-reveal">Based in Casablanca, Morocco. Serving clients worldwide.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/5 py-12 bg-brand-dark">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-8">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-brand-cyan to-brand-purple flex items-center justify-center text-white font-bold text-sm">A</div>
+                <span class="text-lg font-bold tracking-tight">AtlaStudio</span>
+            </div>
+            
+            <nav class="flex flex-wrap justify-center gap-6" aria-label="Footer">
+                <a href="#services" class="text-sm text-slate-400 hover:text-white transition-colors">Services</a>
+                <a href="#projects" class="text-sm text-slate-400 hover:text-white transition-colors">Projects</a>
+                <a href="#about" class="text-sm text-slate-400 hover:text-white transition-colors">About</a>
+                <a href="#awards" class="text-sm text-slate-400 hover:text-white transition-colors">Awards</a>
+                <a href="#contact" class="text-sm text-slate-400 hover:text-white transition-colors">Contact</a>
+            </nav>
+            
+            <div class="flex items-center gap-4">
+                <a href="https://www.linkedin.com/company/atlastudioo/" target="_blank" class="w-8 h-8 rounded-full glass flex items-center justify-center text-slate-400 hover:text-brand-cyan transition-colors" aria-label="LinkedIn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M4.98 3.5c0 1.381-1.11 2.5-2.48 2.5s-2.48-1.119-2.48-2.5c0-1.38 1.11-2.5 2.48-2.5s2.48 1.12 2.48 2.5zm.02 4.5h-5v16h5v-16zm7.982 0h-4.968v16h5v-8.36c0-4.67 6.034-5.05 6.034 0v8.36h4.968v-10.604c0-7.918-8.982-7.588-10.993-3.708v-1.688z"/></svg>
+                </a>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-6 mt-8 pt-8 border-t border-white/5 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-600">
+            <p> AtlaStudio. All rights reserved.</p>
+            <div class="flex gap-6">
+                <a href="#" class="hover:text-slate-400 transition-colors">Privacy Policy</a>
+                <a href="#" class="hover:text-slate-400 transition-colors">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+        
+        // Mobile Menu Logic
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const closeMobileMenu = document.getElementById('closeMobileMenu');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+        
+        function toggleMenu(show) {
+            if (show) {
+                mobileMenu.classList.remove('hidden');
+                setTimeout(() => {
+                    mobileMenu.classList.remove('opacity-0');
+                }, 10);
+            } else {
+                mobileMenu.classList.add('opacity-0');
+                setTimeout(() => {
+                    mobileMenu.classList.add('hidden');
+                }, 300);
+            }
+        }
+        
+        mobileMenuBtn.addEventListener('click', () => toggleMenu(true));
+        closeMobileMenu.addEventListener('click', () => toggleMenu(false));
+        mobileLinks.forEach(link => link.addEventListener('click', () => toggleMenu(false)));
+        
+        // Navbar background on scroll
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('glass-strong');
+            } else {
+                navbar.classList.remove('glass-strong');
+            }
+        });
+        
+        // Custom cursor glow (desktop only)
+        const cursorGlow = document.getElementById('cursorGlow');
+        if (window.matchMedia('(pointer: fine)').matches) {
+            document.addEventListener('mousemove', (e) => {
+                gsap.to(cursorGlow, {
+                    x: e.clientX,
+                    y: e.clientY,
+                    duration: 0.4,
+                    ease: 'power2.out'
+                });
+                cursorGlow.style.opacity = '1';
+            });
+            document.addEventListener('mouseleave', () => {
+                cursorGlow.style.opacity = '0';
+            });
+        }
+        
+        // Magnetic buttons
+        const magneticElements = document.querySelectorAll('.magnetic');
+        magneticElements.forEach(el => {
+            el.addEventListener('mousemove', (e) => {
+                const rect = el.getBoundingClientRect();
+                const x = e.clientX - rect.left - rect.width / 2;
+                const y = e.clientY - rect.top - rect.height / 2;
+                gsap.to(el, {
+                    x: x * 0.3,
+                    y: y * 0.3,
+                    duration: 0.3,
+                    ease: 'power2.out'
+                });
+            });
+            el.addEventListener('mouseleave', () => {
+                gsap.to(el, {
+                    x: 0,
+                    y: 0,
+                    duration: 0.3,
+                    ease: 'power2.out'
+                });
+            });
+        });
+        
+        // GSAP ScrollTrigger reveals
+        gsap.registerPlugin(ScrollTrigger);
+        
+        const revealElements = document.querySelectorAll('.gs-reveal');
+        revealElements.forEach((element, index) => {
+            gsap.fromTo(element, 
+                { y: 30, opacity: 0 },
+                {
+                    y: 0,
+                    opacity: 1,
+                    duration: 0.8,
+                    ease: 'power3.out',
+                    scrollTrigger: {
+                        trigger: element,
+                        start: 'top 85%',
+                        toggleActions: 'play none none none'
+                    },
+                    delay: (index % 3) * 0.1
+                }
+            );
+        });
+        
+        // Counter animation
+        const counters = document.querySelectorAll('.counter');
+        counters.forEach(counter => {
+            const target = parseInt(counter.getAttribute('data-target'));
+            const suffix = counter.parentElement.textContent.includes('M+') ? 'M+' : '';
+            
+            ScrollTrigger.create({
+                trigger: counter,
+                start: 'top 90%',
+                once: true,
+                onEnter: () => {
+                    gsap.to(counter, {
+                        innerHTML: target,
+                        duration: 2,
+                        snap: { innerHTML: 1 },
+                        ease: 'power2.out',
+                        onUpdate: function() {
+                            const value = Math.round(this.targets()[0].innerHTML);
+                            if (suffix) {
+                                counter.parentElement.innerHTML = `<span class="counter text-gradient-cyan">${value}</span>${suffix === 'M+' ? 'M+' : ''}`;
+                            }
+                        }
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
